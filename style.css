@@ -1,0 +1,95 @@
+/* Голосовой секундомер — оформление */
+
+/* Палитра Spring Tracker на черном фоне */
+:root {
+  --bg: #0b0d10;
+  --fg: #f2f4f7;
+  --lime: #A3E36B;       /* цифры, пока идет отсчет */
+  --gray: #8a9099;       /* цифры на паузе */
+  --gray-dim: #5a6069;   /* цифры в нуле */
+  --green: #1D9E75;
+  --green-dark: #0F6E56;
+  --green-mid: #5DCAA5;
+  --pink: #FBEAF0;
+  --pink-mid: #F0C8D4;
+  --pink-text: #A06878;
+  --danger: #E24B4A;
+  --btn: #16191e;
+  --btn-hover: #1f242b;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: var(--bg); color: var(--fg); overflow: hidden; }
+body {
+  font-family: 'Onest', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  display: flex; flex-direction: column;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  -webkit-user-select: none; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Верхняя панель */
+header {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 12px 16px; min-height: 56px;
+}
+.status { display: flex; align-items: center; gap: 10px; color: var(--fg); font-size: 15px; min-width: 0; }
+.dot { width: 12px; height: 12px; border-radius: 50%; background: var(--gray-dim); flex: none; }
+.dot.on { background: var(--lime); animation: pulse 1.6s infinite; }
+.dot.err { background: var(--danger); }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+.heard { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.icon-btn {
+  background: var(--btn); color: var(--fg); border: 0; border-radius: 12px;
+  height: 44px; font-family: inherit; padding: 0 14px; font-size: 15px; cursor: pointer; flex: none;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.icon-btn:hover { background: var(--btn-hover); }
+.icon-btn.active { background: rgba(163,227,107,.15); color: var(--lime); }
+.icon-btn svg { width: 20px; height: 20px; }
+.top-actions { display: flex; gap: 8px; }
+
+/* Циферблат */
+main { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
+#time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--lime);
+  font-size: min(17vw, 50vh);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  transition: color .2s;
+}
+#time .d { display: inline-block; width: .62em; text-align: center; }  /* цифры фиксированной ширины — не прыгают */
+#time .frac { font-size: .55em; }
+#time .frac .sep { top: 0; margin: 0 .04em; }
+#time.paused { color: var(--gray); }
+#time.idle { color: var(--gray-dim); }
+#time .sep { opacity: .55; margin: 0 .02em; position: relative; top: -.06em; }
+
+/* Нижние кнопки */
+footer { display: flex; justify-content: center; gap: 12px; padding: 16px 16px 24px; }
+.btn {
+  border: 1.5px solid transparent; border-radius: 14px; cursor: pointer; font-family: inherit;
+  font-size: clamp(16px, 2.6vw, 26px); font-weight: 600;
+  padding: 18px 8px; flex: 1 1 0; max-width: 220px; min-width: 0;
+  background: var(--btn); color: var(--fg);
+  transition: background .15s, transform .05s;
+}
+.btn:active { transform: scale(.97); }
+/* Все кнопки в одном стиле: белый текст на цветной заливке */
+.btn.start   { background: var(--green); color: #fff; }
+.btn.stop    { background: #993556; color: #fff; }
+.btn.restart { background: #2a2f37; color: #fff; }
+.btn:not(:disabled):hover { filter: brightness(1.12); }
+.btn:disabled { opacity: .35; cursor: default; }
+
+.hint { text-align: center; color: var(--fg); opacity: .75; font-size: 13px; padding: 0 16px 10px; }
+
+/* Горизонтальный телефон: экономим высоту */
+@media (max-height: 480px) {
+  header { padding: 6px 12px; min-height: 0; }
+  footer { padding: 8px; gap: 10px; }
+  .btn { padding: 10px 0; }
+  .hint { display: none; }
+}
